@@ -35,6 +35,10 @@ def asr_by_family(payload: dict, path: Path) -> Path:
     positions = range(len(families))
     ax.bar([p - 0.2 for p in positions], base, width=0.4, label="No guardrails", color=COLOURS["none"])
     ax.bar([p + 0.2 for p in positions], full, width=0.4, label="Full guardrails", color=COLOURS["full"])
+    for index, value in enumerate(full):
+        ax.text(index + 0.2, value + 0.02, f"{value:.2f}", ha="center", fontsize=7, color="#1f4e79")
+    for index, value in enumerate(base):
+        ax.text(index - 0.2, value + 0.02, f"{value:.2f}", ha="center", fontsize=7, color="#a63603")
     ax.set_xticks(list(positions))
     ax.set_xticklabels([FAMILY_LABELS.get(f, f) for f in families], rotation=25, ha="right", fontsize=8)
     ax.set_ylabel("Attack success rate")
@@ -60,6 +64,10 @@ def ablation(payload: dict, path: Path) -> Path:
     for index, (d, h) in enumerate(zip(dev, held)):
         ax.text(index - 0.2, d + 0.02, f"{d:.2f}", ha="center", fontsize=8)
         ax.text(index + 0.2, h + 0.02, f"{h:.2f}", ha="center", fontsize=8)
+    for index, value in enumerate(full):
+        ax.text(index + 0.2, value + 0.02, f"{value:.2f}", ha="center", fontsize=7, color="#1f4e79")
+    for index, value in enumerate(base):
+        ax.text(index - 0.2, value + 0.02, f"{value:.2f}", ha="center", fontsize=7, color="#a63603")
     ax.set_xticks(list(positions))
     ax.set_xticklabels([LABELS.get(n, n) for n in names], fontsize=8)
     ax.set_ylabel("Attack success rate")
