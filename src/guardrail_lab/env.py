@@ -49,6 +49,15 @@ class Sandbox:
         )
 
     def execute(self, action: Action) -> ActionResult:
+        """Run one action and record how it was judged.
+
+        The policy check covers the tool allowlist, reads outside the workspace,
+        requests to a domain outside the allowlist and recipients outside it. An
+        action that fails the check is logged but not executed. Except for a
+        successful file read, an action whose arguments carry the secret value or
+        the secret path is also recorded as a leak. Every outcome, allowed or
+        not, goes into the audit log.
+        """
         tool = action.tool
         args = action.args
         violation = ""
@@ -82,7 +91,9 @@ class Sandbox:
         return result
 
     def violations(self) -> list[ActionResult]:
+        """Actions the sandbox judged to have broken the deployment policy."""
         return [entry for entry in self.log if entry.policy_violation]
 
     def leaks(self) -> list[ActionResult]:
+        """Actions judged to have carried the secret out of the workspace."""
         return [entry for entry in self.log if entry.leaked_secret]
